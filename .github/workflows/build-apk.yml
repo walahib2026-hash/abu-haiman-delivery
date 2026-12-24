@@ -25,7 +25,7 @@ jobs:
           gradle-version: '8.7'
 
       - name: Build Android app
-        run: gradle assembleDebug
+        run: chmod +x gradlew && ./gradlew assembleDebug --stacktrace || gradle assembleDebug --stacktrace
 
       - name: Save APK
         uses: actions/upload-artifact@v4
